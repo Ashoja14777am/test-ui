@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" data-force-land>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Car Settings</title>
+    <meta name="mobile-web-app-capable" content="yes">
+    <script src="theme.js"></script>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="idrive.css">
+</head>
+<body>
+    <div id="fullscreen-overlay">
+        For the best experience, tap the screen to enable Fullscreen mode.
+    </div>
+
+    <div class="settings-container">
+    <header class="idr-bar">
+        <a href="index.html" class="idr-home" aria-label="Back to dashboard" data-back><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg></a>
+        <svg class="idr-chev" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 10l9-8 9 8"/></svg>
+        <div class="idr-icons"><span class="idr-box">1</span><span class="idr-dot"></span><span class="idr-dot"></span><b id="idrClock">--:--</b></div>
+    </header>
+
+        <nav class="settings-nav">
+            <div class="nav-header">
+                <a href="index.html" class="back-button" data-back>
+                    <span>←</span>
+                    <span>Back to Dashboard</span>
+                </a>
+                <h2>Settings</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="status">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l2-5a2 2 0 012-1h10a2 2 0 012 1l2 5v4h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg></span>
+                    <span>Vehicle status</span>
+                </li>
+                <li class="nav-item" data-section="drift">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+                    <span>Drift Assist</span>
+                </li>
+                <li class="nav-item" data-section="led">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></span>
+                    <span>LED Control</span>
+                </li>
+                <li class="nav-item" data-section="sound">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></span>
+                    <span>Sound</span>
+                </li>
+                <li class="nav-item" data-section="battery">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4M6 10v4M10 10v4"/></svg></span>
+                    <span>Battery</span>
+                </li>
+                <li class="nav-item" data-section="system">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
+                    <span>System Info</span>
+                </li>
+                <li class="nav-item" data-section="theme">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z" fill="currentColor"/></svg></span>
+                    <span>Theme</span>
+                </li>
+                <li class="nav-item" data-section="car">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4l2-4h14l2 4v4M3 16h18M7 16v2M17 16v2"/><circle cx="7" cy="13" r=".8"/><circle cx="17" cy="13" r=".8"/></svg></span>
+                    <span>Car</span>
+                </li>
+                <li class="nav-item" data-section="pneumatics">
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M8 20V9a4 4 0 018 0v11M12 5V2"/><path d="M9 14h6"/></svg></span>
+                    <span>Pneumatics</span>
+                </li>
+            </ul>
+            <div class="connection-status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="connectionStatusText">Connected</span>
+            </div>
+        </nav>
+
+        <main class="settings-main">
+            <!-- Drift Assist Section -->
+            <section id="status-section" class="settings-section active">
+                <div class="section-header">
+                    <h1>Vehicle status</h1>
+                    <span id="vehicleBadge" class="badge">Waiting for car...</span>
+                </div>
+                <div class="car-stage">
+                    <img src="img/supra-xray.png" alt="Car" width="720" height="480">
+                    <svg class="car-markers" viewBox="0 0 960 640" aria-hidden="true">
+                        <g class="mk" id="mk-servo" transform="translate(290,400)"><circle class="ring" r="17"/><circle class="dot" r="6"/><text y="-26">SERVO</text></g>
+                        <g class="mk" id="mk-imu" transform="translate(560,345)"><circle class="ring" r="17"/><circle class="dot" r="6"/><text y="-26">IMU</text></g>
+                        <g class="mk" id="mk-radio" transform="translate(735,165)"><circle class="ring" r="17"/><circle class="dot" r="6"/><text y="-26">RADIO</text></g>
+                        <g class="mk" id="mk-motor" transform="translate(830,290)"><circle class="ring" r="17"/><circle class="dot" r="6"/><text y="-26">MOTOR</text></g>
+                    </svg>
+                </div>
+                <ul class="part-list">
+                    <li><span>Servo</span><span class="st" id="st-servo">--</span></li>
+                    <li><span>IMU</span><span class="st" id="st-imu">--</span></li>
+                    <li><span>Radio</span><span class="st" id="st-radio">--</span></li>
+                    <li><span>Motor / ESC</span><span class="st" id="st-motor">--</span></li>
+                </ul>
+            </section>
+
+            <!-- Drift Assist Section -->
+            <section id="drift-section" class="settings-section">
+                <div class="section-header">
+                    <h1>Drift Assist</h1>
+                    <p>Configure drift assist sensitivity</p>
+                </div>
+
+                <div class="content-grid">
+                    <div class="live-tester">
+                        <h3>Live Tester</h3>
+                        <div class="tester-container">
+                            <div class="xhair-box">
+                                <div class="xhair-title">Joystick</div>
+                                <svg class="xhair" viewBox="-100 -100 200 200"><circle class="r" r="80"/><circle class="r" r="40"/><line x1="-92" y1="0" x2="92" y2="0"/><line x1="0" y1="-92" x2="0" y2="92"/><circle class="dot" id="joystickDot" r="7"/></svg>
+                                <div class="joystick-values">
+                                    <span>X: <strong id="joystickX">0.00</strong></span>
+                                    <span>Y: <strong id="joystickY">0.00</strong></span>
+                                </div>
+                            </div>
+                            <div class="xhair-box">
+                                <div class="xhair-title">IMU</div>
+                                <svg class="xhair" viewBox="-100 -100 200 200"><circle class="r" r="80"/><circle class="r" r="40"/><line x1="-92" y1="0" x2="92" y2="0"/><line x1="0" y1="-92" x2="0" y2="92"/><circle class="dot" id="imuDot" r="7"/></svg>
+                                <div class="imu-values">
+                                    <span>Yaw: <strong id="imuYaw">0°</strong></span>
+                                    <span>Pitch: <strong id="imuPitch">0°</strong></span>
+                                    <span>Roll: <strong id="imuRoll">0°</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel">
+                        <h3>Sensitivity Settings</h3>
+                        <div class="setting-group">
+                            <div class="setting-item">
+                                <label>Sensor Sensitivity</label>
+                                <input type="range" id="sensorSensitivity" min="1" max="10" value="5">
+                                <span class="value-display" id="sensorSensitivityValue">5</span>
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Joystick Sensitivity</label>
+                                <input type="range" id="joystickSensitivity" min="1" max="10" value="7">
+                                <span class="value-display" id="joystickSensitivityValue">7</span>
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Servo Speed</label>
+                                <input type="range" id="servoSpeed" min="1" max="10" value="6">
+                                <span class="value-display" id="servoSpeedValue">6</span>
+                            </div>
+
+                            <div class="setting-item">
+                                <label>Servo Offset</label>
+                                <input type="range" id="servoOffset" min="-50" max="50" value="0">
+                                <span class="value-display animated" id="servoOffsetValue">0</span>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="applyDriftSettings()">Apply Settings</button>
+                            <button class="btn-secondary" onclick="resetDriftSettings()">Reset to Default</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guides-section">
+                    <h3>Quick Guides</h3>
+                    <div class="guide-items">
+                        <div class="guide-item">
+                            <span>ℹ️</span>
+                            <span>Increase sensor sensitivity for tighter drift control</span>
+                        </div>
+                        <div class="guide-item">
+                            <span>ℹ️</span>
+                            <span>Adjust joystick sensitivity based on your driving style</span>
+                        </div>
+                        <div class="guide-item">
+                            <span>ℹ️</span>
+                            <span>Higher servo speed provides faster steering response</span>
+                        </div>
+                        <div class="guide-item">
+                            <span>ℹ️</span>
+                            <span>Use servo offset to fine-tune steering center position</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LED Section -->
+            <section id="led-section" class="settings-section">
+                <div class="section-header">
+                    <h1>LED Control</h1>
+                    <p>Control vehicle lights in real-time</p>
+                </div>
+
+                <div class="led-controls">
+                    <div class="led-group">
+                        <h3>Front Lights</h3>
+                        <div class="led-control">
+                            <span>Headlights</span>
+                            <div class="car-light-container">
+                                <button class="car-light-btn" id="frontLightsBtn" data-state="off">
+                                    <div class="car-light-bulb front-light" id="frontLight"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="led-group">
+                        <h3>Tail Lights</h3>
+                        <div class="led-control">
+                            <span>Rear Lights</span>
+                            <div class="car-light-container">
+                                <button class="car-light-btn" id="tailLightsBtn" data-state="off">
+                                    <div class="car-light-bulb tail-light" id="tailLight"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="led-group">
+                        <h3>Auto Lights</h3>
+                        <div class="led-control">
+                            <span>Enable auto lights at dusk</span>
+                            <label class="switch">
+                                <input type="checkbox" id="autoLights">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="led-group">
+                        <h3>Auto Hazard</h3>
+                        <div class="led-control">
+                            <span>Enable auto hazard on emergency brake</span>
+                            <label class="switch">
+                                <input type="checkbox" id="autoHazard">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="led-group full-width">
+                        <h3>Turn Signals & Hazard Lights</h3>
+                        <div class="signal-controls">
+                            <button class="signal-btn left-signal" id="leftSignal">
+                                <span class="arrow">←</span>
+                                <span>Left Signal</span>
+                            </button>
+                            <button class="signal-btn hazard" id="hazardLights">
+                                <span class="hazard-icon">⚠️</span>
+                                <span>Hazard</span>
+                            </button>
+                            <button class="signal-btn right-signal" id="rightSignal">
+                                <span>Right Signal</span>
+                                <span class="arrow">→</span>
+                            </button>
+                        </div>
+                        <div class="signal-status">
+                            <div class="signal-indicator left" id="leftIndicator"></div>
+                            <div class="signal-indicator right" id="rightIndicator"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sound Section -->
+            <section id="sound-section" class="settings-section">
+                <div class="section-header">
+                    <h1>Sound</h1>
+                    <p>Configure engine sounds and audio settings</p>
+                </div>
+
+                <div class="sound-controls">
+                    <div class="sound-group">
+                        <h3>Engine Sound</h3>
+                        <select id="engineSound" class="sound-dropdown">
+                            <option value="v8_deep">V8 Deep Rumble</option>
+                            <option value="v6_sport">V6 Sport</option>
+                            <option value="inline4_turbo">Inline-4 Turbo</option>
+                            <option value="v12_supercar">V12 Supercar</option>
+                            <option value="electric_motor">Electric Motor</option>
+                            <option value="v8_muscle">V8 Muscle Car</option>
+                            <option value="flat6_racing">Flat-6 Racing</option>
+                            <option value="v10_formula">V10 Formula</option>
+                        </select>
+                    </div>
+
+                    <div class="sound-group">
+                        <h3>Horn Sound</h3>
+                        <select id="hornSound" class="sound-dropdown">
+                            <option value="classic_horn">Classic Horn</option>
+                            <option value="air_horn">Air Horn</option>
+                            <option value="musical_horn">Musical Horn</option>
+                            <option value="truck_horn">Truck Horn</option>
+                            <option value="sport_horn">Sport Horn</option>
+                            <option value="melody_horn">Melody Horn</option>
+                            <option value="dual_tone">Dual Tone</option>
+                            <option value="custom_horn">Custom Horn</option>
+                        </select>
+                    </div>
+
+                    <div class="sound-group">
+                        <h3>Turbo Sound</h3>
+                        <div class="sound-toggle">
+                            <span>Active</span>
+                            <label class="switch">
+                                <input type="checkbox" id="turboSound">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="sound-group">
+                        <h3>Turbo Flutter</h3>
+                        <div class="sound-toggle">
+                            <span>Enable</span>
+                            <label class="switch">
+                                <input type="checkbox" id="turboFlutter">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="sound-group">
+                        <h3>Pneumatic Dump</h3>
+                        <div class="sound-toggle">
+                            <span>Enable</span>
+                            <label class="switch">
+                                <input type="checkbox" id="pneumaticDump">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="sound-group">
+                        <h3>Turn Demo Sound</h3>
+                        <div class="sound-toggle">
+                            <span>Enable</span>
+                            <label class="switch">
+                                <input type="checkbox" id="turnDemoSound">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Battery Section -->
+            <section id="battery-section" class="settings-section">
+                <div class="section-header">
+                    <h1>Battery</h1>
+                    <p>Monitor battery status and device power</p>
+                </div>
+
+                <div class="battery-controls">
+                    <div class="battery-group">
+                        <h3>Battery Type</h3>
+                        <select id="batteryType" class="battery-dropdown">
+                            <option value="lipo_2s">LiPo 2S (7.4V)</option>
+                            <option value="lipo_3s">LiPo 3S (11.1V)</option>
+                            <option value="lipo_4s">LiPo 4S (14.8V)</option>
+                            <option value="lipo_5s">LiPo 5S (18.5V)</option>
+                            <option value="lipo_6s">LiPo 6S (22.2V)</option>
+                            <option value="nimh_6cell">NiMH 6-Cell (7.2V)</option>
+                            <option value="nimh_7cell">NiMH 7-Cell (8.4V)</option>
+                            <option value="nimh_8cell">NiMH 8-Cell (9.6V)</option>
+                            <option value="liion_3s">Li-Ion 3S (10.8V)</option>
+                            <option value="liion_4s">Li-Ion 4S (14.4V)</option>
+                        </select>
+                    </div>
+
+                    <div class="battery-group">
+                        <h3>Low Battery Alert</h3>
+                        <div class="battery-toggle">
+                            <span>Enable Alert</span>
+                            <label class="switch">
+                                <input type="checkbox" id="lowBatteryAlert">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="battery-group">
+                        <h3>Battery Saver Mode</h3>
+                        <div class="battery-toggle">
+                            <span>Auto Enable</span>
+                            <label class="switch">
+                                <input type="checkbox" id="batterySaverMode">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="device-battery-section">
+                    <h3>Device Battery</h3>
+                    <div class="device-battery-grid">
+                        <div class="device-battery-item">
+                            <span class="battery-label">Voltage</span>
+                            <span class="battery-value" id="deviceVoltage">--</span>
+                        </div>
+                        <div class="device-battery-item">
+                            <span class="battery-label">Receiver</span>
+                            <span class="battery-value" id="receiverBattery">--</span>
+                        </div>
+                        <div class="device-battery-item">
+                            <span class="battery-label">Current Time</span>
+                            <span class="battery-value" id="currentTime">00:00:00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Info Section -->
+            <section id="system-section" class="settings-section">
+                <div class="section-header">
+                    <h1>System Info</h1>
+                    <p>View system status and diagnostics</p>
+                </div>
+
+                <div class="system-info-grid">
+                    <div class="info-panel">
+                        <h3>CPU Information</h3>
+                        <div class="info-item">
+                            <span class="info-label">Temperature</span>
+                            <span class="info-value status-ok" id="cpuTemp">--</span>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3>System Voltage</h3>
+                        <div class="info-item">
+                            <span class="info-label">Voltage</span>
+                            <span class="info-value status-ok" id="systemVoltage">--</span>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3>System Uptime</h3>
+                        <div class="info-item">
+                            <span class="info-label">Uptime</span>
+                            <span class="info-value" id="systemUptime">--</span>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3>Firmware</h3>
+                        <div class="info-item">
+                            <span class="info-label">Version</span>
+                            <span class="info-value" id="firmwareVersion">--</span>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3>Radio Status</h3>
+                        <div class="info-item">
+                            <span class="info-label">Connection</span>
+                            <span class="info-value status-ok" id="radioStatus">--</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Address</span>
+                            <span class="info-value" id="radioAddress">--</span>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3>ECU Status</h3>
+                        <div class="info-item">
+                            <span class="info-label">Status</span>
+                            <span class="info-value status-ok" id="ecuStatus">--</span>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3>MPU Status</h3>
+                        <div class="info-item">
+                            <span class="info-label">Status</span>
+                            <span class="info-value status-ok" id="mpuStatus">--</span>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3>Free Memory</h3>
+                        <div class="info-item">
+                            <span class="info-label">Available</span>
+                            <span class="info-value" id="freeMemory">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-note">
+                    <span class="warning-icon">⚠️</span>
+                    <p>If you change or shuffle setup settings, you may need to reconfigure them again because the settings could be lost. Please save your configuration regularly and back up important settings.</p>
+                </div>
+            </section>
+
+            <!-- Theme Section -->
+            <section id="theme-section" class="settings-section">
+                <div class="section-header">
+                    <h1>Theme</h1>
+                    <p>Customize the appearance of your dashboard</p>
+                </div>
+
+                <div class="theme-options">
+                    <div class="theme-option active" data-theme="auto">
+                        <div class="theme-preview auto-theme">
+                            <div class="preview-header"></div>
+                            <div class="preview-content"></div>
+                        </div>
+                        <h3>Auto</h3>
+                        <p>Matches your selected dashboard</p>
+                    </div>
+
+                    <div class="theme-option" data-theme="light">
+                        <div class="theme-preview light-theme">
+                            <div class="preview-header"></div>
+                            <div class="preview-content"></div>
+                        </div>
+                        <h3>Light Theme</h3>
+                        <p>Bright and clean interface</p>
+                    </div>
+
+                    <div class="theme-option" data-theme="dark">
+                        <div class="theme-preview dark-theme">
+                            <div class="preview-header"></div>
+                            <div class="preview-content"></div>
+                        </div>
+                        <h3>Dark Theme</h3>
+                        <p>Easy on the eyes</p>
+                    </div>
+
+                    <div class="theme-option" data-theme="sport">
+                        <div class="theme-preview sport-theme">
+                            <div class="preview-header"></div>
+                            <div class="preview-content"></div>
+                        </div>
+                        <h3>Sport Theme</h3>
+                        <p>High performance aesthetics</p>
+                    </div>
+
+                    <div class="theme-option" data-theme="echo">
+                        <div class="theme-preview echo-theme">
+                            <div class="preview-header"></div>
+                            <div class="preview-content"></div>
+                        </div>
+                        <h3>Echo Theme</h3>
+                        <p>Calm tech-focused feel</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Car Section -->
+            <section id="car-section" class="settings-section">
+                <div class="section-header">
+                    <h1>Car</h1>
+                    <p>Vehicle settings and controls</p>
+                </div>
+
+                <div class="car-controls">
+                    <div class="control-group">
+                        <div class="control-item">
+                            <div class="control-info">
+                                <span>🎯</span>
+                                <div>
+                                    <h4>Drift Assist</h4>
+                                    <p>Enable automatic drift assistance</p>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="driftAssistToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-info">
+                                <span>🅿️</span>
+                                <div>
+                                    <h4>Handbrake</h4>
+                                    <p>Enable parking brake</p>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="handbrakeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-info">
+                                <span>🔊</span>
+                                <div>
+                                    <h4>Engine Volume</h4>
+                                    <p>Adjust engine sound level</p>
+                                </div>
+                            </div>
+                            <div class="volume-control">
+                                <input type="range" id="engineVolume" min="0" max="100" value="75">
+                                <span class="value-display" id="volumeValue">75%</span>
+                            </div>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-info">
+                                <span>📶</span>
+                                <div>
+                                    <h4>Wi-Fi Name <small class="tag-nofw">not in firmware yet</small></h4>
+                                    <p>Change device Wi-Fi SSID</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <input type="text" id="wifiName" placeholder="Enter SSID" class="text-input">
+                                <button class="btn-primary" onclick="updateWiFi()">Save</button>
+                            </div>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-info">
+                                <span>🔒</span>
+                                <div>
+                                    <h4>Wi-Fi Password <small class="tag-nofw">not in firmware yet</small></h4>
+                                    <p>Change device Wi-Fi password</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <input type="password" id="wifiPassword" placeholder="Enter password" class="text-input">
+                                <button class="btn-primary" onclick="updateWiFiPassword()">Save</button>
+                            </div>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-info">
+                                <span>📡</span>
+                                <div>
+                                    <h4>Car sync</h4>
+                                    <p>Send the saved settings (sound, horn, drift assist...) to the car again</p>
+                                </div>
+                            </div>
+                            <button class="btn-primary" onclick="settingsManager.sendToESP({action:'sync_save'})">Re-send</button>
+                        </div>
+
+                        <div class="control-item danger">
+                            <div class="control-info">
+                                <span>🔴</span>
+                                <div>
+                                    <h4>Shutdown <small class="tag-nofw">not in firmware yet</small></h4>
+                                    <p>Turn off the car system</p>
+                                </div>
+                            </div>
+                            <button class="btn-danger" onclick="confirmShutdown()">Shutdown</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pneumatics Section -->
+            <section id="pneumatics-section" class="settings-section">
+                <div class="section-header">
+                    <h1>Pneumatics</h1>
+                    <p>Adjust suspension height for front and rear shock absorbers</p>
+                </div>
+
+                <div class="pneumatics-container">
+                    <div class="pneumatics-visual">
+                        <div class="pneu-stage">
+                            <canvas id="pneuCanvas" aria-label="Selected car, ride height preview"></canvas>
+                            <div class="pneu-name" id="pneuCarName"></div>
+                        </div>
+                        <div class="spring-row">
+                            <div class="spring-container">
+                                <div class="spring-label">Front</div>
+                                <div class="spring-visual"><img src="img/spring.svg" alt="" class="spring-icon" id="frontSpringIcon"></div>
+                                <div class="spring-value" id="frontSpringValue">10mm</div>
+                            </div>
+                            <div class="spring-container">
+                                <div class="spring-label">Rear</div>
+                                <div class="spring-visual"><img src="img/spring.svg" alt="" class="spring-icon" id="rearSpringIcon"></div>
+                                <div class="spring-value" id="rearSpringValue">10mm</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pneumatics-controls">
+                        <div class="pneumatics-group">
+                            <h3>Front Suspension</h3>
+                            <div class="pneumatics-slider-container">
+                                <span class="pneumatics-min">6mm</span>
+                                <input type="range" id="frontSuspension" min="6" max="9" value="7" class="pneumatics-slider">
+                                <span class="pneumatics-max">9mm</span>
+                            </div>
+                        </div>
+
+                        <div class="pneumatics-group">
+                            <h3>Rear Suspension</h3>
+                            <div class="pneumatics-slider-container">
+                                <span class="pneumatics-min">6mm</span>
+                                <input type="range" id="rearSuspension" min="6" max="9" value="7" class="pneumatics-slider">
+                                <span class="pneumatics-max">9mm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirm Action</h3>
+            <p id="modalMessage">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" onclick="confirmAction()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="fullscreen.js"></script>
+    <script src="settings.js"></script>
+    <script src="ui-bits.js"></script>
+    <script src="pneu-car.js"></script>
+    <script src="ui-kit.js"></script>
+</body>
+</html>
